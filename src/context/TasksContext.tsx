@@ -2,38 +2,38 @@
 
 import React, { createContext, useContext, useState } from "react";
 
-// 1) Tipos básicos
+
 export type TaskStatus = "Pendiente" | "En Proceso" | "Completada";
 
 export interface Task {
-  id: number;            // autogenerado
-  title: string;         // título
-  description: string;   // descripción
-  status: TaskStatus;    // estado
+  id: number;           
+  title: string;         
+  description: string;   
+  status: TaskStatus;    
 }
 
-// 2) Qué funciones expondrá el contexto
+
 interface TasksContextValue {
   tasks: Task[];
   addTask: (title: string, description: string, status?: TaskStatus) => void;
   updateStatus: (id: number, status: TaskStatus) => void;
-  deleteTask: (id: number) => void; // opcional
+  deleteTask: (id: number) => void; 
 }
 
-// 3) Contexto
+
 const TasksContext = createContext<TasksContextValue | null>(null);
 
-// 4) Provider (maneja el estado con useState)
+
 export function TasksProvider({ children }: { children: React.ReactNode }) {
   const [tasks, setTasks] = useState<Task[]>([
-    // Unas tareas de ejemplo para que se vea algo al inicio
+    
     { id: 1, title: "Estudiar React", description: "Repasar hooks", status: "Pendiente" },
     { id: 2, title: "Hacer la compra", description: "Leche, pan, huevos", status: "En Proceso" },
   ]);
 
   const addTask: TasksContextValue["addTask"] = (title, description, status = "Pendiente") => {
     const newTask: Task = {
-      id: Date.now(), // autogenerado simple
+      id: Date.now(), 
       title,
       description,
       status,
@@ -55,7 +55,7 @@ export function TasksProvider({ children }: { children: React.ReactNode }) {
   return <TasksContext.Provider value={value}>{children}</TasksContext.Provider>;
 }
 
-// 5) Hook de conveniencia para usar el contexto
+
 export function useTasks() {
   const ctx = useContext(TasksContext);
   if (!ctx) throw new Error("useTasks debe usarse dentro de <TasksProvider>");

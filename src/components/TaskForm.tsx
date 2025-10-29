@@ -6,19 +6,19 @@ import { useTasks, TaskStatus } from "@/context/TasksContext";
 export default function TaskForm() {
   const { addTask } = useTasks();
 
-  // estados locales del formulario
+ 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  // si quieres que el usuario elija estado desde el inicio:
+
   const [status, setStatus] = useState<TaskStatus>("Pendiente");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim()) return; // validación simple
+    if (!title.trim()) return;
 
     addTask(title.trim(), description.trim(), status);
 
-    // limpiar formulario
+
     setTitle("");
     setDescription("");
     setStatus("Pendiente");
